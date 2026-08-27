@@ -254,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const roles = [
             'Kỹ Sư Phần Mềm (Software Engineer)',
             'Fullstack Web Developer (PHP & Laravel)',
-            'Chuyên Viên Kiểm Thử (QA / Tester)',
+            'Backend Developer (PHP & MySQL)',
             'Thiết Kế Cơ Sở Dữ Liệu & ERD'
         ];
 
