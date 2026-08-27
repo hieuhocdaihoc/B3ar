@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title> B3ar - Đặng Ngọc Hiếu</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>" />
+
+    <!-- ==========================================================================
+         1. PHÔNG CHỮ GOOGLE FONTS (Inter - Chuẩn 100% Tiếng Việt) & ICONS
+         ========================================================================== -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- ==========================================================================
+         2. TẬP TIN CSS ĐÃ COMPILE CHUẨN PRODUCTION (TAILWIND + CUSTOM STYLES)
+         ========================================================================== -->
+    <link rel="stylesheet" href="assets/css/styles.css?v=3.0" />
+    <script>
+        // Kiểm tra và áp dụng theme ngay từ đầu để tránh chớp màn hình
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+        } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+        }
+    </script>
+</head>
+
+<body
+    class="font-body-md text-body-md bg-surface text-on-surface antialiased selection:bg-electric-lime selection:text-matte-charcoal relative transition-colors duration-300">
+
+    <!-- ÁNH SÁNG NỀN ĐA TẦNG (CỐ ĐỊNH HOÀN TOÀN, KHÔNG GÂY TRÀN TRANG DƯỚI CHÂN TRANG) -->
+    <div style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; overflow: hidden; z-index: 0;">
+        <div class="ambient-glow ambient-glow-top-left" style="position: absolute; top: -150px; left: -150px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(163,230,53,0.06) 0, transparent 70%); border-radius: 50%;"></div>
+        <div class="ambient-glow ambient-glow-bottom-right" style="position: absolute; bottom: -150px; right: -150px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(163,230,53,0.04) 0, transparent 70%); border-radius: 50%;"></div>
+    </div>
+
+    <!-- ==========================================================================
+         THANH ĐIỀU HƯỚNG TRÊN CÙNG (HEADER & TOP NAVBAR)
+         ========================================================================== -->
+    <header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-glass-border shadow-sm transition-colors duration-300">
+        <div
+            class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <!-- Logo Tên bạn -->
+            <a class="font-display-lg text-2xl md:text-headline-md font-extrabold text-electric-lime tracking-tighter hover:opacity-90 transition-opacity flex items-center gap-2"
+                href="#hero">
+                <span>🐻</span>
+                <span>ĐẶNG NGỌC HIẾU</span>
+            </a>
+
+            <!-- Menu liên kết trên Máy tính (Desktop Navigation) -->
+            <nav class="hidden md:flex gap-8 items-center">
+                <a class="text-electric-lime border-b-2 border-electric-lime pb-1 font-body-md text-body-md transition-colors"
+                    href="#hero">Giới thiệu</a>
+                <a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md"
+                    href="#about">Về tôi</a>
+                <a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md"
+                    href="#stack">Kỹ năng</a>
+                <a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md"
+                    href="#projects">Dự án</a>
+                <a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md"
+                    href="#tools">Công cụ</a>
+                <a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md"
+                    href="#contact">Liên hệ</a>
+            </nav>
+
+            <!-- Khu vực nút chức năng Desktop (Chuyển Theme & Tải CV) -->
+            <div class="hidden md:flex items-center gap-3">
+                <!-- Nút chuyển đổi Theme Sáng / Tối -->
+                <button id="theme-toggle-btn"
+                    class="w-10 h-10 rounded-xl glass-panel flex items-center justify-center text-electric-lime border border-glass-border hover:bg-white/10 active:scale-95 transition-all duration-300"
+                    aria-label="Chuyển đổi giao diện sáng/tối" title="Chuyển đổi giao diện Sáng / Tối">
+                    <span class="theme-icon material-symbols-outlined text-[20px]">light_mode</span>
+                </button>
+
+                <!-- Nút Tải CV trên Desktop -->
+                <a href="Dang-Ngoc-Hieu-TopCV.vn-270826.161723.pdf" download="Dang-Ngoc-Hieu-CV.pdf"
+                    class="btn-download-cv btn-shine inline-flex items-center justify-center bg-electric-lime text-matte-charcoal px-6 py-2.5 rounded font-label-mono text-label-mono font-bold hover:bg-white active:scale-95 transition-all duration-300 shadow-[0_0_15px_rgba(163,230,53,0.3)]">
+                    Tải CV
+                </a>
+            </div>
+
+            <!-- Nút bấm mở Menu trên Điện thoại -->
+            <div class="flex md:hidden items-center gap-2">
+                <button id="mobile-quick-theme-btn"
+                    class="w-9 h-9 rounded-lg glass-panel flex items-center justify-center text-electric-lime border border-glass-border active:scale-95"
+                    aria-label="Chuyển đổi giao diện">
+                    <span class="theme-icon material-symbols-outlined text-[18px]">light_mode</span>
+                </button>
+                <button id="mobile-menu-btn"
+                    class="text-electric-lime hover:bg-white/5 p-2 rounded transition-all duration-300 active:scale-95"
+                    aria-label="Mở menu điều hướng">
+                    <span class="material-symbols-outlined text-[28px]">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         MENU TRƯỢT DÀNH CHO DI ĐỘNG (MOBILE MENU DRAWER)
+         ========================================================================== -->
+    <div id="mobile-menu-drawer"
+        class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+        <div
+            class="drawer-content fixed right-0 top-0 h-full w-4/5 max-w-sm bg-surface-container-high border-l border-glass-border p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-out shadow-2xl">
+            <div>
+                <!-- Tiêu đề menu & nút đóng -->
+                <div class="flex justify-between items-center pb-6 border-b border-glass-border">
+                    <span class="font-display-lg text-xl font-bold text-electric-lime flex items-center gap-2">
+                        <span>🐻</span> DANH MỤC
+                    </span>
+                    <button id="mobile-menu-close"
+                        class="text-on-surface-variant hover:text-white p-1 rounded active:scale-95">
+                        <span class="material-symbols-outlined text-[26px]">close</span>
+                    </button>
+                </div>
+                <!-- Danh sách liên kết điều hướng trên mobile -->
+                <nav class="flex flex-col gap-5 mt-8">
+                    <a class="mobile-nav-link text-lg font-medium text-electric-lime" href="#hero">Giới thiệu</a>
+                    <a class="mobile-nav-link text-lg font-medium text-on-surface-variant hover:text-white transition-colors"
+                        href="#about">Về tôi</a>
+                    <a class="mobile-nav-link text-lg font-medium text-on-surface-variant hover:text-white transition-colors"
+                        href="#stack">Kỹ năng</a>
+                    <a class="mobile-nav-link text-lg font-medium text-on-surface-variant hover:text-white transition-colors"
+                        href="#projects">Dự án</a>
+                    <a class="mobile-nav-link text-lg font-medium text-on-surface-variant hover:text-white transition-colors"
+                        href="#tools">Công cụ</a>
+                    <a class="mobile-nav-link text-lg font-medium text-on-surface-variant hover:text-white transition-colors"
+                        href="#contact">Liên hệ</a>
+                </nav>
+            </div>
+            <div class="pt-6 border-t border-glass-border space-y-3">
+                <!-- Nút chuyển đổi Theme trong Mobile Drawer -->
+                <button id="mobile-theme-toggle-btn"
+                    class="w-full flex items-center justify-between p-3 rounded-xl glass-panel border border-glass-border text-on-surface hover:bg-white/5 active:scale-95 transition-all">
+                    <span class="font-label-mono text-xs font-semibold">Chế độ giao diện</span>
+                    <div class="flex items-center gap-2 text-electric-lime">
+                        <span class="theme-mode-text font-label-mono text-xs font-bold">Giao diện Tối</span>
+                        <span class="theme-icon material-symbols-outlined text-[20px]">light_mode</span>
+                    </div>
+                </button>
+
+                <a href="Dang-Ngoc-Hieu-TopCV.vn-270826.161723.pdf" download="Dang-Ngoc-Hieu-CV.pdf"
+                    class="btn-download-cv w-full inline-flex items-center justify-center bg-electric-lime text-matte-charcoal py-3 rounded font-label-mono text-label-mono font-bold hover:bg-white active:scale-95 transition-all shadow-[0_0_15px_rgba(163,230,53,0.3)]">
+                    Tải CV (PDF)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         NỘI DUNG CHÍNH (MAIN CONTENT)
+         ========================================================================== -->
+    <main class="pt-20">
+
+        <!-- ======================================================================
+             PHẦN 1: HERO SECTION (GIỚI THIỆU TỔNG QUAN)
+             ====================================================================== -->
+        <section
+            class="relative min-h-[90vh] flex items-center justify-center px-margin-mobile md:px-margin-desktop overflow-hidden code-bg py-20 md:py-32"
+            id="hero">
+            <!-- Thẻ Panel kính mờ chứa nội dung giới thiệu -->
+            <div
+                class="glass-panel rounded-2xl p-8 md:p-14 max-w-5xl w-full flex flex-col md:flex-row items-center gap-10 relative z-10 shadow-2xl">
+                <!-- Cột trái: Tên, slogan và nút kêu gọi hành động -->
+                <div class="flex-1 space-y-6 text-center md:text-left">
+                    <div
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary-container/10 border border-secondary-container/20 text-secondary font-label-mono text-xs md:text-label-mono animate-pulse">
+                        <span class="material-symbols-outlined text-[16px]">terminal</span>
+                        <span>PHÁT TRIỂN PHẦN MỀM HIỆU SUẤT CAO</span>
+                    </div>
+
+                    <!-- Tiêu đề lớn -->
+                    <h1
+                        class="font-display-lg text-4xl sm:text-5xl md:text-6xl font-extrabold text-on-surface leading-tight">
+                        Kiến tạo <br />
+                        <span class="text-electric-lime text-gradient">tương lai số</span>
+                    </h1>
+
+                    <!-- Hiệu ứng gõ chữ chức danh động (Typewriter) -->
+                    <div class="font-label-mono text-sm sm:text-base text-on-surface-variant flex items-center justify-center md:justify-start gap-2 h-7">
+                        <span class="text-on-surface-variant/70">Vị trí:</span>
+                        <span id="hero-typewriter" class="text-electric-lime font-bold"></span><span class="typewriter-cursor">|</span>
+                    </div>
+
+                    <!-- Đoạn mô tả bản thân -->
+                    <p class="font-body-lg text-base md:text-lg text-on-surface-variant max-w-xl mx-auto md:mx-0">
+                        Chào, tôi là <strong>Đặng Ngọc Hiếu</strong>. Một kỹ sư phần mềm trẻ tuổi đam mê xây dựng các hệ
+                        thống hiệu suất cao, mở rộng tốt và trải nghiệm người dùng tối ưu.
+                    </p>
+
+                    <!-- Các nút bấm CTA (Call to Action) với hiệu ứng vệt sáng quét qua -->
+                    <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a class="btn-shine bg-electric-lime text-matte-charcoal px-8 py-3.5 rounded font-label-mono text-sm font-bold text-center active:scale-95 transition-all hover:bg-white hover:shadow-[0_0_20px_rgba(163,230,53,0.4)]"
+                            href="#projects">
+                            Xem Dự Án
+                        </a>
+                        <a class="glass-panel px-8 py-3.5 rounded font-label-mono text-sm text-on-surface text-center hover:bg-white/10 active:scale-95 transition-all"
+                            href="#contact">
+                            Liên Hệ Ngay
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Avatar cá nhân với hiệu ứng lơ lửng bồng bềnh -->
+                <div class="flex-1 justify-center md:justify-end flex">
+                    <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center animate-float">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-tr from-electric-lime/20 to-secondary/10 rounded-full blur-2xl">
+                        </div>
+                        <div
+                            class="absolute inset-2 border border-glass-border rounded-full animate-[spin_25s_linear_infinite]">
+                        </div>
+                        <div
+                            class="absolute inset-6 border border-electric-lime/30 border-dashed rounded-full animate-[spin_15s_linear_infinite_reverse]">
+                        </div>
+                        <div
+                            class="relative z-10 w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden border-2 border-electric-lime/40 shadow-2xl group">
+                            <img src="assets/images/avt.jpg" alt="Avatar Đặng Ngọc Hiếu"
+                                class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             PHẦN 2: ABOUT SECTION (VỀ TÔI & KỸ NĂNG MỀM - BENTO GRID)
+             ====================================================================== -->
+        <section class="py-20 md:py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="about">
+            <div class="mb-14">
+                <div class="flex items-center gap-3">
+                    <h2 class="font-headline-lg text-3xl md:text-headline-lg text-on-surface font-bold">Về tôi</h2>
+                    <span
+                        class="font-label-mono text-xs px-2.5 py-1 rounded bg-surface-container-high border border-glass-border text-electric-lime">01
+                        / GIỚI THIỆU</span>
+                </div>
+                <div class="w-20 h-1 bg-electric-lime rounded-full mt-3"></div>
+            </div>
+
+            <!-- Bố cục dạng Bento Grid gồm các khối thông tin -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Thẻ 1: Tư duy & Phương châm làm việc -->
+                <div class="reveal glass-card rounded-2xl p-8 md:col-span-2 flex flex-col justify-between group">
+                    <div>
+                        <div
+                            class="w-12 h-12 bg-surface-container-high rounded-xl flex items-center justify-center mb-6 border border-glass-border">
+                            <span class="material-symbols-outlined text-electric-lime text-[28px]">person</span>
+                        </div>
+                        <h3 class="font-headline-md text-2xl font-bold text-on-surface mb-3">Tư duy hệ thống &amp; Sáng
+                            tạo</h3>
+                        <p class="font-body-md text-on-surface-variant leading-relaxed">
+                            Tốt nghiệp chuyên ngành Kỹ thuật Phần mềm. Trọng tâm của tôi là kết nối giữa logic kỹ thuật
+                            phức tạp và trải nghiệm người dùng liền mạch. Tôi không chỉ viết mã nguồn, tôi đồng hành
+                            giải
+                            quyết các bài toán thực tế của doanh nghiệp.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex items-center gap-2 text-electric-lime font-label-mono text-sm">
+                        <span class="material-symbols-outlined text-[18px]">verified</span>
+                        <span>Đam mê Mã nguồn sạch (Clean Code), Cấu trúc dữ liệu &amp; Giải thuật</span>
+                    </div>
+                </div>
+
+                <!-- Thẻ 2: Kỹ năng mềm - Làm việc nhóm -->
+                <div class="reveal glass-card rounded-2xl p-8 flex flex-col justify-center items-center text-center">
+                    <div
+                        class="w-16 h-16 bg-surface-container-highest rounded-full flex items-center justify-center mb-4 border border-glass-border text-electric-lime shadow-inner">
+                        <span class="material-symbols-outlined text-[32px]">group</span>
+                    </div>
+                    <h4 class="font-body-lg text-lg text-on-surface font-semibold">Làm việc nhóm</h4>
+                    <p class="font-label-mono text-on-surface-variant mt-2 text-xs">Giao tiếp hiệu quả &amp; Phương pháp
+                        Agile/Scrum
+                    </p>
+                </div>
+
+                <!-- Thẻ 3: Kỹ năng mềm - Giải quyết vấn đề -->
+                <div class="reveal glass-card rounded-2xl p-8 flex flex-col justify-center items-center text-center">
+                    <div
+                        class="w-16 h-16 bg-surface-container-highest rounded-full flex items-center justify-center mb-4 border border-glass-border text-electric-lime shadow-inner">
+                        <span class="material-symbols-outlined text-[32px]">extension</span>
+                    </div>
+                    <h4 class="font-body-lg text-lg text-on-surface font-semibold">Giải quyết vấn đề</h4>
+                    <p class="font-label-mono text-on-surface-variant mt-2 text-xs">Phân tích &amp; Tối ưu hóa logic
+                        thuật toán</p>
+                </div>
+
+                <!-- Thẻ 4: Kỹ năng mềm - Khả năng thích ứng -->
+                <div
+                    class="reveal glass-card rounded-2xl p-8 flex flex-col justify-center items-center text-center md:col-span-2 relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 opacity-5 pointer-events-none">
+                        <span class="material-symbols-outlined text-[200px]">transform</span>
+                    </div>
+                    <div class="relative z-10">
+                        <div
+                            class="w-16 h-16 bg-surface-container-highest rounded-full flex items-center justify-center mb-4 border border-glass-border text-electric-lime mx-auto shadow-inner">
+                            <span class="material-symbols-outlined text-[32px]">sync</span>
+                        </div>
+                        <h4 class="font-body-lg text-lg text-on-surface font-semibold">Khả năng thích ứng nhanh</h4>
+                        <p class="font-body-md text-on-surface-variant mt-2 max-w-md mx-auto text-sm md:text-base">
+                            Nắm bắt công nghệ mới nhanh chóng, linh hoạt chuyển đổi giữa các nền tảng và môi trường
+                            phát triển hiện đại.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             PHẦN 3: STACK SECTION (HỆ SINH THÁI KỸ THUẬT & KỸ NĂNG)
+             ====================================================================== -->
+        <section class="py-20 md:py-32 bg-surface-container-lowest/80 border-y border-glass-border" id="stack">
+            <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+                <div class="mb-14 md:flex justify-between items-end">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h2 class="font-headline-lg text-3xl md:text-headline-lg text-on-surface font-bold">Hệ sinh
+                                thái kỹ thuật</h2>
+                            <span
+                                class="font-label-mono text-xs px-2.5 py-1 rounded bg-surface-container-high border border-glass-border text-electric-lime">02
+                                / KỸ NĂNG</span>
+                        </div>
+                        <div class="w-20 h-1 bg-electric-lime rounded-full mt-3"></div>
+                    </div>
+                </div>
+
+                <!-- Lưới danh sách các kỹ năng chuyên môn (Bổ sung CSDL & Thiết kế ERD) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Kỹ năng 1: PHP -->
+                    <div class="reveal glass-panel p-6 rounded-xl flex flex-col gap-4">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-electric-lime text-[24px]">php</span>
+                                <span class="font-label-mono text-sm font-bold text-on-surface">PHP</span>
+                            </div>
+                            <span class="font-label-mono text-xs text-on-surface-variant font-bold">95%</span>
+                        </div>
+                        <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                            <div class="skill-progress-bar h-full bg-electric-lime rounded-full shadow-[0_0_10px_#A3E635] transition-all duration-1000 ease-out"
+                                style="width: 0%;" data-width="95%"></div>
+                        </div>
+                        <p class="font-label-mono text-[11px] text-on-surface-variant">RESTful APIs, Mô hình MVC,
+                            Backend</p>
+                    </div>
+
+                    <!-- Kỹ năng 2: Laravel -->
+                    <div class="reveal glass-panel p-6 rounded-xl flex flex-col gap-4">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="material-symbols-outlined text-electric-lime text-[24px]">integration_instructions</span>
+                                <span class="font-label-mono text-sm font-bold text-on-surface">Laravel</span>
+                            </div>
+                            <span class="font-label-mono text-xs text-on-surface-variant font-bold">85%</span>
+                        </div>
+                        <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                            <div class="skill-progress-bar h-full bg-electric-lime rounded-full shadow-[0_0_10px_#A3E635] transition-all duration-1000 ease-out"
+                                style="width: 0%;" data-width="85%"></div>
+                        </div>
+                        <p class="font-label-mono text-[11px] text-on-surface-variant">Eloquent ORM, Middleware, Blade
+                        </p>
+                    </div>
+
+                    <!-- Kỹ năng 3: Cơ sở dữ liệu (Database) -->
+                    <div class="reveal glass-panel p-6 rounded-xl flex flex-col gap-4">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-electric-lime text-[24px]">database</span>
+                                <span class="font-label-mono text-sm font-bold text-on-surface">Cơ Sở Dữ Liệu
+                                    (CSDL)</span>
+                            </div>
+                            <span class="font-label-mono text-xs text-on-surface-variant font-bold">85%</span>
+                        </div>
+                        <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                            <div class="skill-progress-bar h-full bg-electric-lime rounded-full shadow-[0_0_10px_#A3E635] transition-all duration-1000 ease-out"
+                                style="width: 0%;" data-width="85%"></div>
+                        </div>
+                        <p class="font-label-mono text-[11px] text-on-surface-variant">MySQL, PostgreSQL, Tối ưu Index
+                            &amp; Truy vấn</p>
+                    </div>
+
+                    <!-- Kỹ năng 4: Thiết kế ERD & Mô hình hóa dữ liệu -->
+                    <div class="reveal glass-panel p-6 rounded-xl flex flex-col gap-4">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-electric-lime text-[24px]">schema</span>
+                                <span class="font-label-mono text-sm font-bold text-on-surface">Thiết Kế Sơ Đồ
+                                    ERD</span>
+                            </div>
+                            <span class="font-label-mono text-xs text-on-surface-variant font-bold">90%</span>
+                        </div>
+                        <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                            <div class="skill-progress-bar h-full bg-electric-lime rounded-full shadow-[0_0_10px_#A3E635] transition-all duration-1000 ease-out"
+                                style="width: 0%;" data-width="90%"></div>
+                        </div>
+                        <p class="font-label-mono text-[11px] text-on-surface-variant">Mô hình thực thể (ERD)</p>
+                    </div>
+
+                    <!-- Kỹ năng 5: React -->
+                    <div class="reveal glass-panel p-6 rounded-xl flex flex-col gap-4">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="material-symbols-outlined text-electric-lime text-[24px]">data_object</span>
+                                <span class="font-label-mono text-sm font-bold text-on-surface">React</span>
+                            </div>
+                            <span class="font-label-mono text-xs text-on-surface-variant font-bold">75%</span>
+                        </div>
+                        <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                            <div class="skill-progress-bar h-full bg-electric-lime rounded-full shadow-[0_0_10px_#A3E635] transition-all duration-1000 ease-out"
+                                style="width: 0%;" data-width="75%"></div>
+                        </div>
+                        <p class="font-label-mono text-[11px] text-on-surface-variant">Hooks, Redux Toolkit, Tailwind
+                            CSS</p>
+                    </div>
+
+                    <!-- Kỹ năng 6: Java -->
+                    <div class="reveal glass-panel p-6 rounded-xl flex flex-col gap-4">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-electric-lime text-[24px]">coffee</span>
+                                <span class="font-label-mono text-sm font-bold text-on-surface">Java</span>
+                            </div>
+                            <span class="font-label-mono text-xs text-on-surface-variant font-bold">60%</span>
+                        </div>
+                        <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                            <div class="skill-progress-bar h-full bg-electric-lime rounded-full shadow-[0_0_10px_#A3E635] transition-all duration-1000 ease-out"
+                                style="width: 0%;" data-width="60%"></div>
+                        </div>
+                        <p class="font-label-mono text-[11px] text-on-surface-variant">Spring Boot, Hibernate, Lập trình
+                            OOP</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             PHẦN 4: PROJECTS SECTION (LƯỚI DỰ ÁN TIÊU BIỂU - DỄ DÀNG THÊM MỚI)
+             ====================================================================== -->
+        <section class="py-20 md:py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="projects">
+            <div class="mb-14">
+                <div class="flex items-center gap-3">
+                    <h2 class="font-headline-lg text-3xl md:text-headline-lg text-on-surface font-bold">Dự án tiêu biểu
+                    </h2>
+                    <span
+                        class="font-label-mono text-xs px-2.5 py-1 rounded bg-surface-container-high border border-glass-border text-electric-lime">03
+                        / DỰ ÁN</span>
+                </div>
+                <div class="w-20 h-1 bg-electric-lime rounded-full mt-3"></div>
+            </div>
+
+            <!-- Lưới các thẻ dự án (Dạng Grid chuẩn, dễ dàng thêm bao nhiêu project tùy thích) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- THẺ DỰ ÁN 1: NH BADMINTON -->
+                <div
+                    class="reveal glass-card rounded-2xl p-6 flex flex-col justify-between border border-glass-border hover:border-electric-lime/40 transition-all duration-300 group">
+                    <div>
+                        <!-- Header thẻ: Icon & Badge loại dự án -->
+                        <div class="flex justify-between items-start mb-4">
+                            <div
+                                class="w-11 h-11 bg-surface-container-high rounded-xl flex items-center justify-center border border-glass-border text-electric-lime shadow-inner">
+                                <span class="material-symbols-outlined text-[24px]">sports_tennis</span>
+                            </div>
+                            <span
+                                class="bg-surface-dim px-2.5 py-1 rounded text-electric-lime font-label-mono text-xs border border-glass-border font-semibold">
+                                Toàn diện (Fullstack)
+                            </span>
+                        </div>
+
+                        <!-- Tên dự án -->
+                        <h3
+                            class="font-headline-md text-xl font-bold text-on-surface mb-2 group-hover:text-electric-lime transition-colors">
+                            NH Badminton
+                        </h3>
+                        <p class="font-label-mono text-xs text-electric-lime mb-3 font-semibold">
+                            Hệ Thống Đặt Sân Cầu Lông Trực Tuyến
+                        </p>
+
+                        <!-- Mô tả dự án -->
+                        <p class="font-body-md text-xs sm:text-sm text-on-surface-variant leading-relaxed mb-4">
+                            Hỗ trợ tìm kiếm, kiểm tra lịch trống và đặt sân theo thời gian thực. Tích hợp tính giá giờ
+                            cao điểm/thấp điểm, phân quyền Admin và thiết kế CSDL/ERD chuẩn hóa.
+                        </p>
+
+                        <!-- Tags công nghệ -->
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            <span
+                                class="px-2.5 py-1 rounded bg-surface-container-highest text-secondary font-label-mono text-[11px] font-medium">PHP</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-surface-container-highest text-secondary font-label-mono text-[11px] font-medium">Laravel</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-surface-container-highest text-secondary font-label-mono text-[11px] font-medium">MySQL</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-surface-container-highest text-secondary font-label-mono text-[11px] font-medium">Tailwind</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-surface-container-highest text-secondary font-label-mono text-[11px] font-medium">ERD</span>
+                        </div>
+                    </div>
+
+                    <!-- Nút hành động -->
+                    <div class="flex items-center gap-3 pt-4 border-t border-glass-border mt-auto">
+                        <a class="btn-shine flex-1 inline-flex items-center justify-center gap-2 bg-electric-lime text-matte-charcoal h-10 px-3 rounded-xl font-label-mono text-xs font-bold hover:bg-white active:scale-95 transition-all shadow-[0_0_15px_rgba(163,230,53,0.2)]"
+                            href="https://github.com/hieuhocdaihoc/nhbadminton" target="_blank"
+                            rel="noopener noreferrer">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"
+                                style="width: 16px; height: 16px; min-width: 16px; flex-shrink: 0;">
+                                <path
+                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                            </svg>
+                            <span class="whitespace-nowrap">Mã Nguồn</span>
+                        </a>
+                        <a class="flex-1 inline-flex items-center justify-center gap-2 glass-panel h-10 px-3 rounded-xl font-label-mono text-xs font-semibold text-on-surface hover:bg-white/10 active:scale-95 transition-all border border-glass-border"
+                            href="https://github.com/hieuhocdaihoc/nhbadminton" target="_blank"
+                            rel="noopener noreferrer">
+                            <span class="material-symbols-outlined text-electric-lime"
+                                style="font-size: 16px;">open_in_new</span>
+                            <span class="whitespace-nowrap">Chi Tiết</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- THẺ DỰ ÁN 2 (DỰ ÁN TIẾP THEO ĐANG PHÁT TRIỂN) -->
+                <div
+                    class="reveal glass-panel rounded-2xl p-6 border border-dashed border-glass-border/80 flex flex-col justify-between items-center text-center py-10 group hover:border-electric-lime/40 transition-colors">
+                    <div
+                        class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center text-on-surface-variant group-hover:text-electric-lime transition-colors mb-3">
+                        <span class="material-symbols-outlined text-[24px]">code_blocks</span>
+                    </div>
+                    <div>
+                        <h4
+                            class="font-headline-md text-lg font-bold text-on-surface-variant group-hover:text-on-surface transition-colors mb-1">
+                            Dự án tiếp theo
+                        </h4>
+                        <p class="font-body-md text-xs text-on-surface-variant max-w-xs leading-relaxed font-normal">
+                            Đang nghiên cứu và phát triển sản phẩm công nghệ mới...
+                        </p>
+                    </div>
+                    <div
+                        class="mt-6 px-3 py-1 rounded-full bg-surface-container-high text-[11px] font-label-mono text-electric-lime font-bold">
+                        Đang phát triển
+                    </div>
+                </div>
+
+                <!-- THẺ DỰ ÁN 3 (CHỖ TRỐNG SẴN SÀNG ĐỂ BẠN THÊM DỰ ÁN TRONG TƯƠNG LAI) -->
+                <div
+                    class="reveal glass-panel rounded-2xl p-6 border border-dashed border-glass-border/60 flex flex-col justify-between items-center text-center py-10 group hover:border-electric-lime/40 transition-colors">
+                    <div
+                        class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center text-on-surface-variant group-hover:text-electric-lime transition-colors mb-3">
+                        <span class="material-symbols-outlined text-[24px]">add_circle</span>
+                    </div>
+                    <div>
+                        <h4
+                            class="font-headline-md text-lg font-bold text-on-surface-variant group-hover:text-on-surface transition-colors mb-1">
+                            Thêm dự án mới
+                        </h4>
+                        <p class="font-body-md text-xs text-on-surface-variant max-w-xs leading-relaxed font-normal">
+                            Sẵn sàng mở rộng thêm danh mục dự án trong tương lai.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-6 px-3 py-1 rounded-full bg-surface-container-high text-[11px] font-label-mono text-on-surface-variant">
+                        Sắp ra mắt
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             PHẦN 5: TOOLS SECTION (CÔNG CỤ & CÔNG NGHỆ HỖ TRỢ)
+             ====================================================================== -->
+        <section class="py-20 md:py-32 bg-surface-container-lowest/80 border-y border-glass-border" id="tools">
+            <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+                <div class="mb-14 md:flex justify-between items-end">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h2 class="font-headline-lg text-3xl md:text-headline-lg text-on-surface font-bold">Công cụ
+                                &amp; Công nghệ</h2>
+                            <span
+                                class="font-label-mono text-xs px-2.5 py-1 rounded bg-surface-container-high border border-glass-border text-electric-lime font-bold">04
+                                / CÔNG CỤ</span>
+                        </div>
+                        <div class="w-20 h-1 bg-electric-lime rounded-full mt-3"></div>
+                    </div>
+                    <p class="font-label-mono text-sm text-on-surface-variant mt-4 md:mt-0 max-w-sm">
+                        Các phần mềm, môi trường và công cụ phục vụ quy trình phát triển và kiểm thử phần mềm.
+                    </p>
+                </div>
+
+                <!-- Lưới danh sách các nhóm công cụ (Tương tự mẫu thiết kế) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Nhóm 1: Công cụ phát triển & API -->
+                    <div
+                        class="reveal glass-card rounded-2xl p-6 border border-glass-border hover:border-electric-lime/40 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center gap-3 mb-5">
+                                <div
+                                    class="w-10 h-10 bg-surface-container-high rounded-xl flex items-center justify-center border border-glass-border text-electric-lime shadow-inner">
+                                    <span class="material-symbols-outlined text-[22px]">terminal</span>
+                                </div>
+                                <h3
+                                    class="font-headline-md text-lg font-bold text-on-surface group-hover:text-electric-lime transition-colors">
+                                    Công cụ phát triển &amp; API
+                                </h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Postman</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Swagger</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Git</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">GitHub</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">VS
+                                    Code</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Chrome
+                                    DevTools</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">WAMPSERVER</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 2: Cơ sở dữ liệu & Thiết kế ERD -->
+                    <div
+                        class="reveal glass-card rounded-2xl p-6 border border-glass-border hover:border-electric-lime/40 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center gap-3 mb-5">
+                                <div
+                                    class="w-10 h-10 bg-surface-container-high rounded-xl flex items-center justify-center border border-glass-border text-electric-lime shadow-inner">
+                                    <span class="material-symbols-outlined text-[22px]">database</span>
+                                </div>
+                                <h3
+                                    class="font-headline-md text-lg font-bold text-on-surface group-hover:text-electric-lime transition-colors">
+                                    Cơ sở dữ liệu &amp; ERD
+                                </h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">MYSQL</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Navicat</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">SQL
+                                    Server (SSMS)</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Draw.io</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">StarUML</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 3: Tài liệu & Quản lý dự án -->
+                    <div
+                        class="reveal glass-card rounded-2xl p-6 border border-glass-border hover:border-electric-lime/40 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center gap-3 mb-5">
+                                <div
+                                    class="w-10 h-10 bg-surface-container-high rounded-xl flex items-center justify-center border border-glass-border text-electric-lime shadow-inner">
+                                    <span class="material-symbols-outlined text-[22px]">description</span>
+                                </div>
+                                <h3
+                                    class="font-headline-md text-lg font-bold text-on-surface group-hover:text-electric-lime transition-colors">
+                                    Tài liệu &amp; Quản lý dự án
+                                </h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Google
+                                    Sheets</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Google
+                                    Docs</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Microsoft
+                                    Excel</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 4: Kiểm thử & Tối ưu hóa -->
+                    <div
+                        class="reveal glass-card rounded-2xl p-6 border border-glass-border hover:border-electric-lime/40 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center gap-3 mb-5">
+                                <div
+                                    class="w-10 h-10 bg-surface-container-high rounded-xl flex items-center justify-center border border-glass-border text-electric-lime shadow-inner">
+                                    <span class="material-symbols-outlined text-[22px]">bug_report</span>
+                                </div>
+                                <h3
+                                    class="font-headline-md text-lg font-bold text-on-surface group-hover:text-electric-lime transition-colors">
+                                    Kiểm thử &amp; Tối ưu hóa
+                                </h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Postman
+                                    Tests</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Selenium
+                                    WebDriver</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">JMeter</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Chrome
+                                    Lighthouse</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 5: AI & Hỗ trợ thông minh -->
+                    <div
+                        class="reveal glass-card rounded-2xl p-6 border border-glass-border hover:border-electric-lime/40 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center gap-3 mb-5">
+                                <div
+                                    class="w-10 h-10 bg-surface-container-high rounded-xl flex items-center justify-center border border-glass-border text-electric-lime shadow-inner">
+                                    <span class="material-symbols-outlined text-[22px]">smart_toy</span>
+                                </div>
+                                <h3
+                                    class="font-headline-md text-lg font-bold text-on-surface group-hover:text-electric-lime transition-colors">
+                                    AI &amp; Hỗ trợ thông minh
+                                </h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">ChatGPT</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Claude
+                                    AI</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Antigravity</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">GitHub
+                                    Copilot</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 6: Môi trường & Triển khai -->
+                    <div
+                        class="reveal glass-card rounded-2xl p-6 border border-glass-border hover:border-electric-lime/40 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center gap-3 mb-5">
+                                <div
+                                    class="w-10 h-10 bg-surface-container-high rounded-xl flex items-center justify-center border border-glass-border text-electric-lime shadow-inner">
+                                    <span class="material-symbols-outlined text-[22px]">cloud</span>
+                                </div>
+                                <h3
+                                    class="font-headline-md text-lg font-bold text-on-surface group-hover:text-electric-lime transition-colors">
+                                    Môi trường &amp; Triển khai
+                                </h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Docker</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Apache
+                                    Web Server</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Vercel</span>
+                                <span
+                                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-label-mono font-medium border border-glass-border/60 hover:border-electric-lime/40 hover:text-electric-lime transition-all">Hostinger</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             PHẦN 6: CONTACT SECTION (KẾT NỐI & LIÊN HỆ TRỰC TIẾP)
+             ====================================================================== -->
+        <section class="py-20 md:py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto relative"
+            id="contact">
+            <div
+                class="reveal-scale glass-panel rounded-3xl p-8 md:p-14 flex flex-col lg:flex-row gap-12 border-electric-lime/20 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+                
+                <!-- Cột trái: Thông tin liên hệ trực tiếp dạng các ô dài xếp dọc như cũ -->
+                <div class="flex-1 space-y-8">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h2 class="font-headline-lg text-3xl md:text-headline-lg text-on-surface font-bold">Kết nối
+                                với tôi</h2>
+                            <span
+                                class="font-label-mono text-xs px-2.5 py-1 rounded bg-surface-container-high border border-glass-border text-electric-lime font-bold">05
+                                / LIÊN HỆ</span>
+                        </div>
+                        <div class="w-20 h-1 bg-electric-lime rounded-full mt-3 mb-6"></div>
+                        <p class="font-body-md text-on-surface-variant max-w-md leading-relaxed">
+                            Tôi luôn sẵn sàng đón nhận những cơ hội hợp tác và dự án mới. Hãy liên hệ trực tiếp với tôi qua các kênh dưới đây!
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Email -->
+                        <a class="flex items-center gap-4 interactive-list-item py-3.5 px-4 rounded-xl border border-glass-border/40 bg-surface-container-low hover:border-electric-lime/40 transition-all"
+                            href="mailto:ngochieu21192@gmail.com">
+                            <span class="material-symbols-outlined text-electric-lime text-[24px]">mail</span>
+                            <div>
+                                <div class="text-[11px] text-on-surface-variant font-label-mono uppercase">Thư điện tử
+                                    (Email)</div>
+                                <span
+                                    class="font-label-mono text-sm text-on-surface font-medium">ngochieu21192@gmail.com</span>
+                            </div>
+                        </a>
+
+                        <!-- Điện thoại -->
+                        <a class="flex items-center gap-4 interactive-list-item py-3.5 px-4 rounded-xl border border-glass-border/40 bg-surface-container-low hover:border-electric-lime/40 transition-all"
+                            href="tel:0394421192">
+                            <span class="material-symbols-outlined text-electric-lime text-[24px]">phone_iphone</span>
+                            <div>
+                                <div class="text-[11px] text-on-surface-variant font-label-mono uppercase">Điện thoại
+                                </div>
+                                <span class="font-label-mono text-sm text-on-surface font-medium">0394 421 192</span>
+                            </div>
+                        </a>
+
+                        <!-- Địa chỉ -->
+                        <div
+                            class="flex items-center gap-4 py-3.5 px-4 rounded-xl border border-glass-border/40 bg-surface-container-low">
+                            <span class="material-symbols-outlined text-electric-lime text-[24px]">location_on</span>
+                            <div>
+                                <div class="text-[11px] text-on-surface-variant font-label-mono uppercase">Địa điểm
+                                </div>
+                                <span class="font-label-mono text-sm text-on-surface font-medium">TP. Hồ Chí Minh, Việt
+                                    Nam</span>
+                            </div>
+                        </div>
+
+                        <!-- GitHub -->
+                        <a class="flex items-center gap-4 interactive-list-item py-3.5 px-4 rounded-xl border border-glass-border/40 bg-surface-container-low hover:border-electric-lime/40 transition-all"
+                            href="https://github.com/hieuhocdaihoc" target="_blank" rel="noopener noreferrer">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="text-electric-lime" style="width:22px;height:22px;min-width:22px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            <div>
+                                <div class="text-[11px] text-on-surface-variant font-label-mono uppercase">GitHub
+                                </div>
+                                <span class="font-label-mono text-sm text-on-surface font-medium">github.com/hieuhocdaihoc</span>
+                            </div>
+                        </a>
+
+                        <!-- Facebook -->
+                        <a class="flex items-center gap-4 interactive-list-item py-3.5 px-4 rounded-xl border border-glass-border/40 bg-surface-container-low hover:border-electric-lime/40 transition-all"
+                            href="https://www.facebook.com/angngochieu.567907/" target="_blank" rel="noopener noreferrer">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="text-electric-lime" style="width:22px;height:22px;min-width:22px;"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                            <div>
+                                <div class="text-[11px] text-on-surface-variant font-label-mono uppercase">Facebook
+                                </div>
+                                <span class="font-label-mono text-sm text-on-surface font-medium">Đặng Ngọc Hiếu</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Hộp thẻ CTA thay cho Form nhập (Khung bo viền chuẩn như cũ) -->
+                <div
+                    class="flex-1 bg-surface-dim/90 p-8 md:p-12 rounded-2xl border border-glass-border flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-lime/10 border border-electric-lime/30 text-electric-lime text-xs font-label-mono font-bold mb-6">
+                            <span class="w-2 h-2 rounded-full bg-electric-lime animate-ping"></span>
+                            <span>SẴN SÀNG HỢP TÁC</span>
+                        </div>
+                        <h3 class="font-display-lg text-2xl sm:text-3xl font-extrabold text-on-surface leading-tight mb-4">
+                            Hãy cùng tạo ra <br /><span class="text-electric-lime text-gradient">phần mềm tốt hơn.</span>
+                        </h3>
+                        <p class="font-body-md text-sm text-on-surface-variant leading-relaxed mb-8">
+                            Tôi luôn sẵn sàng đón nhận những cơ hội hợp tác, phỏng vấn hoặc vị trí công việc mới. Hãy liên hệ với tôi để cùng trao đổi ngay hôm nay!
+                        </p>
+                    </div>
+
+                    <div class="pt-6 border-t border-glass-border mt-auto">
+                        <a class="btn-shine w-full bg-electric-lime text-matte-charcoal py-3.5 px-6 rounded-lg font-label-mono text-sm font-bold hover:bg-white active:scale-95 transition-all duration-300 flex justify-center items-center gap-2 shadow-[0_0_20px_rgba(163,230,53,0.3)]"
+                            href="mailto:ngochieu21192@gmail.com">
+                            <span class="material-symbols-outlined text-[20px]">mail</span>
+                            <span>Liên Hệ Ngay</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+         CHÂN TRANG (FOOTER)
+         ========================================================================== -->
+    <footer class="w-full bg-surface-container-lowest border-t border-glass-border mt-16">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center py-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto gap-6">
+            <a class="font-display-lg text-xl font-bold text-electric-lime hover:opacity-90 transition-opacity flex items-center gap-2"
+                href="#hero">
+                <span>🐻</span>
+                <span>ĐẶNG NGỌC HIẾU</span>
+            </a>
+
+            <p class="font-label-mono text-xs text-on-surface-variant text-center">
+                © 2026 Hồ sơ cá nhân Đặng Ngọc Hiếu. Thiết kế theo tiêu chuẩn hiện đại.
+            </p>
+
+            <div class="flex gap-6">
+                <a class="font-label-mono text-xs text-on-surface-variant hover:text-electric-lime transition-colors"
+                    href="mailto:ngochieu21192@gmail.com">Email</a>
+                <a class="font-label-mono text-xs text-on-surface-variant hover:text-electric-lime transition-colors"
+                    href="https://github.com/hieuhocdaihoc" target="_blank" rel="noreferrer">GitHub</a>
+                <a class="font-label-mono text-xs text-on-surface-variant hover:text-electric-lime transition-colors"
+                    href="https://www.facebook.com/angngochieu.567907/" target="_blank" rel="noreferrer">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         NÚT CUỘN LÊN ĐẦU TRANG VỚI VÒNG TRÒN TIẾN ĐỘ CUỘN (BACK TO TOP)
+         ========================================================================== -->
+    <button id="back-to-top" aria-label="Cuộn lên đầu trang">
+        <svg class="progress-ring" width="48" height="48">
+            <circle cx="24" cy="24" r="22"></circle>
+        </svg>
+        <span class="material-symbols-outlined text-[20px]">arrow_upward</span>
+    </button>
+
+    <!-- ==========================================================================
+         HỘP THÔNG BÁO NỔI TOAST (HIỂN THỊ KHI GỬI FORM HOẶC NHẤN TẢI CV)
+         ========================================================================== -->
+    <div id="toast"
+        class="toast-notification glass-panel px-5 py-3.5 rounded-xl border border-glass-border flex items-center gap-3 shadow-2xl bg-surface-container-high/95">
+        <span class="toast-icon material-symbols-outlined text-electric-lime text-[20px]">check_circle</span>
+        <span id="toast-message" class="font-body-md text-sm text-on-surface font-medium">Thông báo</span>
+    </div>
+
+    <!-- ==========================================================================
+         DỮ LIỆU TẢI FILE CV TRỰC TIẾP VỀ MÁY & TỆP MÃ JAVASCRIPT CHÍNH
+         ========================================================================== -->
+    <script src="assets/js/cv-data.js"></script>
+    <script src="assets/js/main.js?v=3.1"></script>
+</body>
+
+</html>
